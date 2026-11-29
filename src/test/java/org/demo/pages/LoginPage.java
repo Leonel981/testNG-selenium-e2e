@@ -2,6 +2,8 @@ package org.demo.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedCondition;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.demo.config.TestConfig;
 
@@ -21,5 +23,6 @@ public class LoginPage {
         driver.findElement(usernameField).sendKeys(username);
         driver.findElement(passwordField).sendKeys(password);
         driver.findElement(loginButton).click();
+        wait.until(ExpectedConditions.urlContains("inventory.html"));
     }
 }

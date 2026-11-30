@@ -17,7 +17,7 @@ public class ProductPage {
 
     public ProductPage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, TestConfig.IMPLICIT_WAIT);
+        this.wait = new WebDriverWait(driver, TestConfig.EXPLICIT_WAIT);
     }
 
     public void addProductToCart(String productName) {

@@ -12,18 +12,20 @@ import org.testng.annotations.BeforeMethod;
 public class BaseTest {
     protected WebDriver driver;
     protected ProductPage productPage;
+    protected LoginPage loginPage;
 
     @BeforeMethod
     public void setUp() {
         System.out.println("Setting up the test environment...");
         driver = DriverFactory.createChromeDriver();
+        driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(TestConfig.IMPLICIT_WAIT);
         driver.get(TestConfig.BASE_URL);
 
-        LoginPage loginPage = new LoginPage(driver);
-        loginPage.loginMethod(TestData.STANDARD_USERNAME, TestData.STANDARD_PASSWORD);
-
+        loginPage = new LoginPage(driver);
         productPage = new ProductPage(driver);
+
+        loginPage.loginMethod(TestData.STANDARD_USERNAME, TestData.STANDARD_PASSWORD);
     }
 
     @AfterMethod

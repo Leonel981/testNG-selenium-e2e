@@ -18,7 +18,7 @@ public final class DriverFactory {
                         "profile.password_manager_leak_detection", false
                 )
         );
-        options.addArguments("--start-maximized");
+
         return new ChromeDriver(options);
     }
 }

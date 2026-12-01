@@ -27,4 +27,4 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Run BuyingTest
-        run: xvfb-run --auto-servernum ./gradlew test --tests org.demo.tests.BuyingTest
+        run: xvfb-run --auto-servernum bash ./gradlew test --tests org.demo.tests.BuyingTest

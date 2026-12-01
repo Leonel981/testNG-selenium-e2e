@@ -1,0 +1,30 @@
+name: Buying Test CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  buying-test:
+    runs-on: ubuntu-latest
+    env:
+      STANDARD_PASSWORD: ${{ secrets.STANDARD_PASSWORD }}
+      STANDARD_USERNAME: ${{ secrets.STANDARD_USERNAME }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run BuyingTest
+        run: xvfb-run --auto-servernum ./gradlew test --tests org.demo.tests.BuyingTest
